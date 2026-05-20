@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORBIT — Marketing Playbook for SMBs</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #030712;
+    --nebula: #0a0f1e;
+    --star: #e8f4fd;
+    --plasma: #00d4ff;
+    --nova: #ff6b35;
+    --pulsar: #a855f7;
+    --comet: #22d3ee;
+    --gold: #fbbf24;
+    --grid: rgba(0, 212, 255, 0.06);
+    --glow-blue: 0 0 20px rgba(0,212,255,0.4), 0 0 60px rgba(0,212,255,0.15);
+    --glow-purple: 0 0 20px rgba(168,85,247,0.4), 0 0 60px rgba(168,85,247,0.15);
+    --glow-nova: 0 0 20px rgba(255,107,53,0.4), 0 0 60px rgba(255,107,53,0.15);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--void);
+    color: var(--star);
+    font-family: 'Space Mono', monospace;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* ── STARS BACKGROUND ── */
+  #starfield {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ── GRID OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* ── NEBULA GLOWS ── */
+  .nebula-bg {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .nb1 { width:600px; height:600px; background:var(--plasma); top:-200px; left:-200px; }
+  .nb2 { width:500px; height:500px; background:var(--pulsar); bottom:-100px; right:-100px; }
+  .nb3 { width:400px; height:400px; background:var(--nova); top:40%; left:50%; transform:translate(-50%,-50%); }
+
+  /* ── WRAPPER ── */
+  .wrapper { position: relative; z-index: 1; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 40px;
+    background: rgba(3,7,18,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0,212,255,0.15);
+  }
+  .nav-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 1.4rem;
+    letter-spacing: 4px;
+    color: var(--plasma);
+    text-shadow: var(--glow-blue);
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: rgba(232,244,253,0.55);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s, text-shadow 0.3s;
+  }
+  .nav-links a:hover { color: var(--plasma); text-shadow: var(--glow-blue); }
+
+  .xp-bar-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    color: var(--gold);
+  }
+  .xp-track {
+    width: 120px;
+    height: 6px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .xp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--nova));
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.8s ease;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 40px 80px;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 18px;
+    border: 1px solid rgba(0,212,255,0.35);
+    border-radius: 100px;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    color: var(--plasma);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    background: rgba(0,212,255,0.05);
+    animation: pulseGlow 3s infinite;
+  }
+
+  @keyframes pulseGlow {
+    0%,100% { box-shadow: 0 0 10px rgba(0,212,255,0.2); }
+    50% { box-shadow: 0 0 25px rgba(0,212,255,0.5); }
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--plasma);
+    animation: blink 1.5s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  .hero-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #fff 0%, var(--plasma) 50%, var(--pulsar) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-subtitle-word {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1rem, 2.5vw, 1.6rem);
+    font-weight: 400;
+    letter-spacing: 8px;
+    color: var(--nova);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  .hero-desc {
+    max-width: 640px;
+    font-size: 0.9rem;
+    line-height: 1.9;
+    color: rgba(232,244,253,0.65);
+    margin-bottom: 48px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+
+  .btn-primary {
+    padding: 14px 36px;
+    background: linear-gradient(135deg, var(--plasma), var(--pulsar));
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,212,255,0.4);
+  }
+
+  .btn-secondary {
+    padding: 14px 36px;
+    background: transparent;
+    border: 1px solid rgba(0,212,255,0.4);
+    border-radius: 4px;
+    color: var(--plasma);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-secondary:hover {
+    background: rgba(0,212,255,0.08);
+    box-shadow: var(--glow-blue);
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(24px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  /* ── STATS ── */
+  .stats {
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(0,212,255,0.1);
+    border-bottom: 1px solid rgba(0,212,255,0.1);
+    background: rgba(0,212,255,0.02);
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--plasma);
+    text-shadow: var(--glow-blue);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: rgba(232,244,253,0.4);
+    text-transform: uppercase;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.6rem;
+    letter-spacing: 4px;
+    color: var(--nova);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    font-weight: 900;
+    line-height: 1.15;
+  }
+  .section-title span { color: var(--plasma); }
+
+  /* ── MISSION MODULES (GAMIFIED CHAPTERS) ── */
+  .missions {
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .mission-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2px;
+  }
+
+  .mission-card {
+    position: relative;
+    background: rgba(10,15,30,0.8);
+    border: 1px solid rgba(0,212,255,0.1);
+    padding: 40px 36px;
+    cursor: pointer;
+    transition: all 0.3s;
+    overflow: hidden;
+  }
+  .mission-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,212,255,0.04), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .mission-card:hover::before { opacity: 1; }
+  .mission-card:hover {
+    border-color: rgba(0,212,255,0.35);
+    transform: translateY(-3px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), var(--glow-blue);
+  }
+
+  .mission-card.purple:hover {
+    border-color: rgba(168,85,247,0.4);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), var(--glow-purple);
+  }
+  .mission-card.orange:hover {
+    border-color: rgba(255,107,53,0.4);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), var(--glow-nova);
+  }
+
+  .mission-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    color: rgba(232,244,253,0.25);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .mission-icon {
+    font-size: 2.2rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .mission-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+
+  .mission-desc {
+    font-size: 0.78rem;
+    line-height: 1.8;
+    color: rgba(232,244,253,0.55);
+    margin-bottom: 20px;
+  }
+
+  .mission-xp {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid rgba(251,191,36,0.25);
+    border-radius: 2px;
+    background: rgba(251,191,36,0.05);
+  }
+
+  .mission-content {
+    display: none;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(0,212,255,0.1);
+    animation: expandIn 0.3s ease;
+  }
+  .mission-content.active { display: block; }
+
+  @keyframes expandIn {
+    from { opacity:0; transform:translateY(-10px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  .content-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 0.75rem;
+    line-height: 1.7;
+    color: rgba(232,244,253,0.7);
+  }
+  .content-item:last-child { border-bottom: none; }
+
+  .check { color: var(--plasma); font-size: 0.8rem; flex-shrink: 0; margin-top: 2px; }
+  .check.purple { color: var(--pulsar); }
+  .check.orange { color: var(--nova); }
+  .check.gold { color: var(--gold); }
+
+  /* ── FRAMEWORK SECTION ── */
+  .framework {
+    padding: 100px 40px;
+    background: rgba(0,212,255,0.02);
+    border-top: 1px solid rgba(0,212,255,0.08);
+    border-bottom: 1px solid rgba(0,212,255,0.08);
+  }
+
+  .framework-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .orbit-diagram {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    margin: 60px 0;
+    position: relative;
+  }
+
+  .orbit-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 28px 24px;
+    width: 180px;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .orbit-node::after {
+    content: '→';
+    position: absolute;
+    right: -12px;
+    font-size: 1.2rem;
+    color: rgba(0,212,255,0.3);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .orbit-node:last-child::after { display: none; }
+
+  .orbit-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    border: 2px solid;
+    transition: all 0.3s;
+  }
+
+  .orbit-node:hover .orbit-circle {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px currentColor;
+  }
+
+  .oc-1 { border-color: var(--plasma); color: var(--plasma); }
+  .oc-2 { border-color: var(--pulsar); color: var(--pulsar); }
+  .oc-3 { border-color: var(--nova); color: var(--nova); }
+  .oc-4 { border-color: var(--gold); color: var(--gold); }
+  .oc-5 { border-color: var(--comet); color: var(--comet); }
+
+  .orbit-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  /* ── NICHE SELECTOR ── */
+  .niches {
+    padding: 100px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .niche-tabs {
+    display: flex;
+    gap: 2px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+    justify-content: center;
+  }
+
+  .niche-tab {
+    padding: 10px 22px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid rgba(0,212,255,0.15);
+    background: transparent;
+    color: rgba(232,244,253,0.45);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .niche-tab:hover, .niche-tab.active {
+    border-color: var(--plasma);
+    color: var(--plasma);
+    background: rgba(0,212,255,0.06);
+  }
+
+  .niche-content { display: none; animation: expandIn 0.3s ease; }
+  .niche-content.active { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+
+  .niche-col h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--plasma);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(0,212,255,0.15);
+  }
+  .niche-col h3.purple { color: var(--pulsar); border-color: rgba(168,85,247,0.2); }
+
+  .niche-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 0.75rem;
+    line-height: 1.7;
+    color: rgba(232,244,253,0.65);
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+  .niche-item:last-child { border-bottom: none; }
+
+  /* ── TEMPLATES SECTION ── */
+  .templates {
+    padding: 100px 40px;
+    background: rgba(168,85,247,0.02);
+    border-top: 1px solid rgba(168,85,247,0.08);
+  }
+
+  .templates-inner { max-width: 1100px; margin: 0 auto; }
+
+  .template-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 48px;
+  }
+
+  .template-card {
+    background: rgba(10,15,30,0.9);
+    border: 1px solid rgba(168,85,247,0.15);
+    border-radius: 4px;
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .template-card:hover {
+    border-color: rgba(168,85,247,0.45);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), var(--glow-purple);
+  }
+
+  .template-badge {
+    display: inline-block;
+    font-size: 0.55rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+  .tb-free { background: rgba(34,211,238,0.15); color: var(--comet); }
+  .tb-core { background: rgba(168,85,247,0.15); color: var(--pulsar); }
+  .tb-pro  { background: rgba(251,191,36,0.15); color: var(--gold); }
+
+  .template-icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+
+  .template-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    color: #fff;
+  }
+
+  .template-desc {
+    font-size: 0.72rem;
+    line-height: 1.75;
+    color: rgba(232,244,253,0.5);
+    margin-bottom: 20px;
+  }
+
+  .template-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+    color: rgba(232,244,253,0.3);
+  }
+
+  /* ── QUICK WINS ── */
+  .quickwins {
+    padding: 100px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .wins-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .win-card {
+    padding: 28px 24px;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.02);
+    position: relative;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .win-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 2px;
+    width: 0;
+    transition: width 0.3s;
+  }
+  .win-card.w1::before { background: var(--plasma); }
+  .win-card.w2::before { background: var(--pulsar); }
+  .win-card.w3::before { background: var(--nova); }
+  .win-card.w4::before { background: var(--gold); }
+  .win-card.w5::before { background: var(--comet); }
+  .win-card:hover::before { width: 100%; }
+  .win-card:hover { background: rgba(255,255,255,0.04); }
+
+  .win-time {
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: rgba(232,244,253,0.3);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .win-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .win-text {
+    font-size: 0.7rem;
+    line-height: 1.7;
+    color: rgba(232,244,253,0.5);
+  }
+
+  /* ── PROGRESS TRACKER ── */
+  .tracker {
+    padding: 100px 40px;
+    background: rgba(255,107,53,0.02);
+    border-top: 1px solid rgba(255,107,53,0.08);
+    border-bottom: 1px solid rgba(255,107,53,0.08);
+  }
+
+  .tracker-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .levels {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .levels::before {
+    content: '';
+    position: absolute;
+    left: 32px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--plasma), var(--pulsar), var(--nova));
+    opacity: 0.2;
+  }
+
+  .level-item {
+    display: flex;
+    gap: 28px;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    align-items: flex-start;
+    cursor: pointer;
+    transition: all 0.2s;
+    padding-left: 8px;
+  }
+  .level-item:hover { padding-left: 16px; }
+  .level-item:last-child { border-bottom: none; }
+
+  .level-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    border: 2px solid rgba(255,255,255,0.1);
+    position: relative;
+    z-index: 1;
+    background: var(--void);
+  }
+
+  .lb-unlocked { border-color: var(--gold); box-shadow: 0 0 15px rgba(251,191,36,0.3); }
+  .lb-locked { opacity: 0.4; filter: grayscale(1); }
+
+  .level-info { flex: 1; }
+  .level-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+  .level-desc {
+    font-size: 0.72rem;
+    line-height: 1.7;
+    color: rgba(232,244,253,0.5);
+    margin-bottom: 10px;
+  }
+
+  .level-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 2px;
+    overflow: hidden;
+    max-width: 300px;
+  }
+  .level-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1.5s ease;
+  }
+  .lf-1 { background: linear-gradient(90deg, var(--plasma), var(--comet)); }
+  .lf-2 { background: linear-gradient(90deg, var(--pulsar), var(--plasma)); }
+  .lf-3 { background: linear-gradient(90deg, var(--nova), var(--pulsar)); }
+  .lf-4 { background: linear-gradient(90deg, var(--gold), var(--nova)); }
+
+  .level-xp {
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-align: right;
+    align-self: center;
+    text-transform: uppercase;
+  }
+
+  /* ── CHANNEL MATRIX ── */
+  .channels {
+    padding: 100px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .channel-matrix {
+    margin-top: 48px;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.72rem;
+  }
+
+  thead tr {
+    border-bottom: 1px solid rgba(0,212,255,0.2);
+  }
+
+  th {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: var(--plasma);
+    text-transform: uppercase;
+    padding: 14px 16px;
+    text-align: left;
+  }
+
+  td {
+    padding: 14px 16px;
+    color: rgba(232,244,253,0.65);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+
+  tr:hover td { background: rgba(0,212,255,0.02); }
+
+  .td-name { color: #fff; font-weight: 700; font-family: 'Space Mono', monospace; }
+  .td-high { color: var(--plasma); }
+  .td-med { color: var(--gold); }
+  .td-low { color: rgba(232,244,253,0.35); }
+
+  .stars { color: var(--gold); font-size: 0.75rem; }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 120px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: 'ORBIT';
+    position: absolute;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20vw;
+    font-weight: 900;
+    color: rgba(0,212,255,0.025);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    letter-spacing: 10px;
+    pointer-events: none;
+  }
+
+  .cta-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 900;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #fff, var(--plasma));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .cta-desc {
+    max-width: 500px;
+    margin: 0 auto 40px;
+    font-size: 0.85rem;
+    line-height: 1.9;
+    color: rgba(232,244,253,0.55);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 40px;
+    border-top: 1px solid rgba(0,212,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: gap;
+  }
+  .footer-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    letter-spacing: 4px;
+    color: rgba(0,212,255,0.4);
+  }
+  .footer-note {
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    color: rgba(232,244,253,0.2);
+    text-transform: uppercase;
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: rgba(10,15,30,0.95);
+    border: 1px solid var(--plasma);
+    border-radius: 4px;
+    padding: 16px 24px;
+    font-size: 0.72rem;
+    color: var(--plasma);
+    letter-spacing: 1px;
+    box-shadow: var(--glow-blue);
+    z-index: 999;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--void); }
+  ::-webkit-scrollbar-thumb { background: rgba(0,212,255,0.2); border-radius: 3px; }
+
+  @media(max-width:768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .missions, .niches, .channels, .quickwins, .framework-inner { padding-left: 20px; padding-right: 20px; }
+    .niche-content.active { grid-template-columns: 1fr; }
+    .orbit-diagram { flex-direction: column; gap: 16px; }
+    .orbit-node::after { content: '↓'; right: auto; top: auto; transform: none; bottom: -20px; }
+    table { min-width: 600px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Starfield -->
+<canvas id="starfield"></canvas>
+
+<!-- Nebula glows -->
+<div class="nebula-bg nb1"></div>
+<div class="nebula-bg nb2"></div>
+<div class="nebula-bg nb3"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast">🚀 <span id="toast-msg">XP Earned!</span></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ORBIT</div>
+  <div class="nav-links">
+    <a href="#missions">Missions</a>
+    <a href="#framework">Framework</a>
+    <a href="#niches">Niches</a>
+    <a href="#templates">Templates</a>
+    <a href="#channels">Channels</a>
+  </div>
+  <div class="xp-bar-nav">
+    <span>⚡ XP</span>
+    <div class="xp-track"><div class="xp-fill" id="xp-fill"></div></div>
+    <span id="xp-val">0</span>
+  </div>
+</nav>
+
+<div class="wrapper">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge"><div class="badge-dot"></div>Marketing Intelligence System — v2.1</div>
+    <h1 class="hero-title">ORBIT</h1>
+    <p class="hero-subtitle-word">Marketing Playbook for SMBs</p>
+    <p class="hero-desc">
+      Your complete, battle-tested marketing system — engineered for small and medium businesses across any niche. 
+      Stop guessing. Start launching. Every module is a mission. Every action earns XP.
+    </p>
+    <div class="hero-ctas">
+      <a href="#missions" class="btn-primary">▶ BEGIN MISSION</a>
+      <a href="#framework" class="btn-secondary">VIEW FRAMEWORK</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-item">
+      <span class="stat-num" data-target="12">0</span>
+      <span class="stat-label">Mission Modules</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="47">0</span>
+      <span class="stat-label">Tactical Templates</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="8">0</span>
+      <span class="stat-label">Niches Covered</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-target="3">0</span>
+      <span class="stat-label">Channels Mapped</span>
+    </div>
+  </div>
+
+  <!-- MISSIONS -->
+  <section class="missions" id="missions">
+    <div class="section-header">
+      <p class="section-tag">// Phase 01 — Core Intelligence</p>
+      <h2 class="section-title">Mission <span>Modules</span></h2>
+    </div>
+
+    <div class="mission-grid">
+
+      <!-- M1 -->
+      <div class="mission-card" onclick="toggleMission(this, 50, 'Foundation protocol unlocked!')">
+        <div class="mission-number">// Mission 01</div>
+        <span class="mission-icon">🧭</span>
+        <h3 class="mission-title">MARKET POSITIONING</h3>
+        <p class="mission-desc">Define your competitive space, your ICP, and your unfair advantage. Without a clear position, all tactics fail.</p>
+        <span class="mission-xp">⚡ +50 XP · Click to unlock</span>
+        <div class="mission-content">
+          <div class="content-item"><span class="check">◆</span><span><strong>Ideal Customer Profile (ICP):</strong> Define demographics, psychographics, pain points, and buying triggers. Go 3 layers deep — who they are, what they fear, and what they secretly want.</span></div>
+          <div class="content-item"><span class="check">◆</span><span><strong>Value Proposition Canvas:</strong> Map your product's features to specific customer jobs, pains, and gains. Use the format: "We help [WHO] to [DO WHAT] so that [OUTCOME]."</span></div>
+          <div class="content-item"><span class="check">◆</span><span><strong>Competitive Moat Analysis:</strong> List 5 direct competitors. Score them on: price, speed, quality, trust, specialization. Find the gap you can own.</span></div>
+          <div class="content-item"><span class="check">◆</span><span><strong>Positioning Statement:</strong> "For [target], who [has this problem], our [product] is a [category] that [benefit]. Unlike [competitor], we [key differentiator]."</span></div>
+          <div class="content-item"><span class="check">◆</span><span><strong>Market Size Snapshot:</strong> Estimate TAM → SAM → SOM. Even rough numbers help you prioritize where to spend marketing budget.</span></div>
+        </div>
+      </div>
+
+      <!-- M2 -->
+      <div class="mission-card purple" onclick="toggleMission(this, 60, 'Brand identity activated!')">
+        <div class="mission-number">// Mission 02</div>
+        <span class="mission-icon">🎨</span>
+        <h3 class="mission-title">BRAND IDENTITY SYSTEM</h3>
+        <p class="mission-desc">Build a visual and verbal identity that makes you impossible to ignore — across every touchpoint, every niche.</p>
+        <span class="mission-xp">⚡ +60 XP · Click to unlock</span>
+        <div class="mission-content">
+          <div class="content-item"><span class="check purple">◆</span><span><strong>Brand Voice Matrix:</strong> Define 3 voice attributes (e.g. Bold, Expert, Warm). For each: write 3 "we say / we never say" examples to keep every piece of content on-brand.</span></div>
+          <div class="content-item"><span class="check purple">◆</span><span><strong>Visual Identity Checklist:</strong> Primary color (with psychology rationale), secondary palette, 2 font pairs (display + body), logo in 4 formats, icon set, photography style guide.</span></div>
+          <div class="content-item"><span class="check purple">◆</span><span><strong>Messaging Hierarchy:</strong> Core tagline → 1-sentence pitch → 3-sentence story → full brand narrative. Each version serves a different context: elevator pitch, ad, About page.</span></div>
+          <div class="content-item"><span class="check purple">◆</span><span><strong>Brand Archetype:</strong> Identify your archetype (Hero, Sage, Rebel, Caregiver, etc.) and align tone, imagery, and storytelling to it consistently.</span></div>
+          <div class="content-item"><span class="check purple">◆</span><span><strong>Content Pillars:</strong> Define 4–5 thematic pillars for all content. Example for a coaching brand: Results Stories / Education / Behind-the-Scenes / Social Proof / Mindset.</span></div>
+        </div>
+      </div>
+
+      <!-- M3 -->
+      <div class="mission-card orange" onclick="toggleMission(this, 70, 'Funnel architecture loaded!')">
+        <div class="mission-number">// Mission 03</div>
+        <span class="mission-icon">🚀</span>
+        <h3 class="mission-title">FUNNEL ARCHITECTURE</h3>
+        <p class="mission-desc">Map every stage from cold stranger to paying client. Build systems that convert on autopilot — 24/7.</p>
+        <span class="mission-xp">⚡ +70 XP · Click to unlock</span>
+        <div class="mission-content">
+          <div class="content-item"><span class="check orange">◆</span><span><strong>Awareness Stage:</strong> Organic content (blog/social), paid reach ads, SEO, podcast guesting, PR. Goal: get in front of cold audiences who match your ICP.</span></div>
+          <div class="content-item"><span class="check orange">◆</span><span><strong>Consideration Stage:</strong> Email nurture sequences (5–7 emails), retargeting campaigns, free lead magnets, webinars, comparison guides. Goal: build trust over time.</span></div>
+          <div class="content-item"><span class="check orange">◆</span><span><strong>Decision Stage:</strong> Case studies, testimonials, demos, limited offers, urgency triggers, money-back guarantees. Goal: remove purchase friction.</span></div>
+          <div class="content-item"><span class="check orange">◆</span><span><strong>Retention Stage:</strong> Onboarding sequence, loyalty rewards, upsell/cross-sell tracks, NPS surveys, community access. Goal: turn buyers into advocates.</span></div>
+          <div class="content-item"><span class="check orange">◆</span><span><strong>Funnel Metrics:</strong> Track CVR at each stage. Benchmark: Awareness→Lead 2–5%, Lead→Trial 20–40%, Trial→Paid 10–25%. Identify your biggest drop-off point first.</span></div>
+        </div>
+      </div>
+
+      <!-- M4 -->
+      <div class="mission-card" onclick="toggleMission(this, 65, 'Content engine online!')">
+        <div class="mission-number">// Mission 04</div>
+        <span class="mission-icon">✍️</span>
+        <h3 class="mission-title">CONTENT ENGINE</h3>
+        <p class="mission-desc">Build a content machine that generates leads, builds authority, and drives SEO traffic — without burning out.</p>
+        <span class="mission-xp">⚡ +65 XP · Click to unlock</span>
+        <div class="mission-content">
+          <div class="content-item"><span class="check">◆</span><span><strong>Content Calendar System:</strong> Plan 30 days ahead. Mix: 40% educational, 30% inspirational, 20% promotional, 10% community/conversation. Batch-produce weekly.</span></div>
+          <div class="content-item"><span class="check">◆</span><span><strong>Pillar → Cluster Model:</strong> Write one long-form pillar post (2,000+ words) per content pillar. Spin off 5–10 cluster posts linking back to it. This is the foundation of topical SEO authority.</span></div>
+          <div class="content-item"><span class="check">◆</span><span><strong>Content Repurposing Matrix:</strong> One blog post → 5 social posts → 1 email → 1 short video script → 1 infographic → 1 carousel. Maximize every piece created.</span></div>
+          <div class="content-item"><span class="check">◆</span><span><strong>SEO Content Formula:</strong> Keyword research → search intent analysis → outline with H2/H3 structure → write for humans first, algorithms second → internal linking → CTA at every scroll depth.</span></div>
+          <div class="content-item"><span class="check">◆</span><span><strong>Evergreen vs. Trending Content:</strong> 70% evergreen (ranks for years), 30% trending (spikes traffic). Use Google Trends and Answer the Public to find timely angles.</span></div>
+        </div>
+      </div>
+
+      <!-- M5 -->
+      <div class="mission-card purple" onclick="toggleMission(this, 75, 'Email system activated!')">
+        <div class="mission-number">// Mission 05</div>
+        <span class="mission-icon">📡</span>
+        <h3 class="mission-title">EMAIL MARKETING SYSTEM</h3>
+        <p class="mission-desc">Email delivers $36 ROI for every $1 spent. Build your list, nurture it relentlessly, and convert on demand.</p>
+        <span class="mission-xp">⚡ +75 XP · Click to unlock</span>
+        <div class="mission-content">
+          <div class="content-item"><span class="check purple">◆</span><span><strong>Lead Magnet Blueprint:</strong> Create ONE high-value free resource (checklist, template, mini-course, calculator). It must solve a specific, urgent problem. Name it with outcome-first language.</span></div>
+          <div class="content-item"><span class="check purple">◆</span><span><strong>Welcome Sequence (5 emails):</strong> Email 1: Deliver lead magnet + story. Email 2: Your biggest insight. Email 3: Case study. Email 4: Address objection #1. Email 5: Soft offer/CTA.</span></div>
+          <div class="content-item"><span class="check purple">◆</span><span><strong>Broadcast Strategy:</strong> Send weekly at minimum. Use subject line formula: [Curiosity Gap] + [Specific Benefit]. A/B test subject lines. Track open rates (aim 25%+) and CTR (aim 3%+).</span></div>
+          <div class="content-item"><span class="check purple">◆</span><span><strong>Segmentation Tags:</strong> Segment by: lead source, content interest, purchase history, engagement level. Different segments get different sequences — personalization 3x conversion rates.</span></div>
+          <div class="content-item"><span class="check purple">◆</span><span><strong>Re-engagement Campaign:</strong> For inactive subscribers: 3-email "we miss you" sequence. If no opens after 90 days → clean list. List hygiene protects deliverability.</span></div>
+        </div>
+      </div>
+
+      <!-- M6 -->
+      <div class="mission-card orange" onclick="toggleMission(this, 80, 'Social strategy engaged!')">
+        <div class="mission-number">// Mission 06</div>
+        <span class="mission-icon">📱</span>
+        <h3 class="mission-title">SOCIAL MEDIA STRATEGY</h3>
+        <p class="mission-desc">Stop posting randomly. Build a platform-native strategy that compounds organic reach and drives real business outcomes.</p>
+        <span class="mission-xp">⚡ +80 XP · Click to unlock</span>
+        <div class="mission-content">
+          <div class="content-item"><span class="check orange">◆</span><span><strong>Platform Selection Matrix:</strong> Choose 1–2 primary platforms based on where your ICP spends time. B2B → LinkedIn + YouTube. DTC → Instagram + TikTok. Local → Facebook + Google. Focus beats presence.</span></div>
+          <div class="content-item"><span class="check orange">◆</span><span><strong>Profile Optimization:</strong> Bio must contain: who you help, what result you create, proof element (number/credibility), clear CTA with link. Treat your profile as a landing page.</span></div>
+          <div class="content-item"><span class="check orange">◆</span><span><strong>Hook Formula:</strong> First 3 seconds / first line determines reach. Use: "Most [audience] don't know this..." / "I [did X] and here's what happened..." / "[Contrarian statement]." Test 5 hooks weekly.</span></div>
+          <div class="content-item"><span class="check orange">◆</span><span><strong>Engagement Loops:</strong> Reply to every comment for 60 min after posting (triggers algorithm). Ask a question at end of every post. Use polls and "comment X to get [resource]" mechanics.</span></div>
+          <div class="content-item"><span class="check orange">◆</span><span><strong>Analytics Review Ritual:</strong> Every Monday: check top 3 posts by reach + saves. Identify common theme. Create 3 new posts based on what worked. Delete what doesn't — iterate fast.</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FRAMEWORK -->
+  <section class="framework" id="framework">
+    <div class="framework-inner">
+      <div class="section-header">
+        <p class="section-tag">// Phase 02 — Strategic Architecture</p>
+        <h2 class="section-title">The <span>ORBIT</span> Framework</h2>
+      </div>
+      <p style="text-align:center;font-size:0.8rem;color:rgba(232,244,253,0.5);max-width:600px;margin:0 auto;line-height:1.9;">
+        Five gravitational forces that keep every SMB marketing system in motion. Skip one and the whole system loses orbit. Master all five and growth becomes compounding.
+      </p>
+
+      <div class="orbit-diagram">
+        <div class="orbit-node">
+          <div class="orbit-circle oc-1">🎯</div>
+          <span class="orbit-label" style="color:var(--plasma)">Observe</span>
+          <span style="font-size:0.6rem;color:rgba(232,244,253,0.35);text-align:center;max-width:120px">Research market, ICP & competitors</span>
+        </div>
+        <div class="orbit-node">
+          <div class="orbit-circle oc-2">🔮</div>
+          <span class="orbit-label" style="color:var(--pulsar)">Resonate</span>
+          <span style="font-size:0.6rem;color:rgba(232,244,253,0.35);text-align:center;max-width:120px">Build brand that emotionally connects</span>
+        </div>
+        <div class="orbit-node">
+          <div class="orbit-circle oc-3">⚡</div>
+          <span class="orbit-label" style="color:var(--nova)">Build</span>
+          <span style="font-size:0.6rem;color:rgba(232,244,253,0.35);text-align:center;max-width:120px">Create systems, funnels & content</span>
+        </div>
+        <div class="orbit-node">
+          <div class="orbit-circle oc-4">📊</div>
+          <span class="orbit-label" style="color:var(--gold)">Iterate</span>
+          <span style="font-size:0.6rem;color:rgba(232,244,253,0.35);text-align:center;max-width:120px">Measure, test & optimize weekly</span>
+        </div>
+        <div class="orbit-node">
+          <div class="orbit-circle oc-5">🌊</div>
+          <span class="orbit-label" style="color:var(--comet)">Transcend</span>
+          <span style="font-size:0.6rem;color:rgba(232,244,253,0.35);text-align:center;max-width:120px">Scale what works, cut what doesn't</span>
+        </div>
+      </div>
+
+      <div style="background:rgba(0,212,255,0.04);border:1px solid rgba(0,212,255,0.12);padding:32px 40px;margin-top:24px;">
+        <p style="font-size:0.75rem;line-height:1.9;color:rgba(232,244,253,0.6);text-align:center;max-width:700px;margin:0 auto;">
+          <strong style="color:var(--plasma)">PRO TIP:</strong> Most SMBs jump straight to "Build" without doing "Observe" and "Resonate" first. This is why 80% of marketing budgets are wasted. Spend 2 weeks on research before creating a single piece of content. The data will tell you exactly what to make.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NICHE SELECTOR -->
+  <section class="niches" id="niches">
+    <div class="section-header">
+      <p class="section-tag">// Phase 03 — Niche Intelligence</p>
+      <h2 class="section-title">Select Your <span>Niche</span></h2>
+    </div>
+
+    <div class="niche-tabs">
+      <button class="niche-tab active" onclick="switchNiche(this, 'coaching')">🎯 Coaching</button>
+      <button class="niche-tab" onclick="switchNiche(this, 'ecom')">🛍️ E-commerce</button>
+      <button class="niche-tab" onclick="switchNiche(this, 'local')">📍 Local Services</button>
+      <button class="niche-tab" onclick="switchNiche(this, 'saas')">💻 SaaS</button>
+      <button class="niche-tab" onclick="switchNiche(this, 'agency')">🚀 Agency</button>
+      <button class="niche-tab" onclick="switchNiche(this, 'creative')">🎨 Creative</button>
+      <button class="niche-tab" onclick="switchNiche(this, 'health')">💊 Health</button>
+      <button class="niche-tab" onclick="switchNiche(this, 'food')">🍽️ Food & Bev</button>
+    </div>
+
+    <!-- COACHING -->
+    <div class="niche-content active" id="niche-coaching">
+      <div class="niche-col">
+        <h3>Top Channels for Coaches</h3>
+        <div class="niche-item"><span class="check">◆</span><span><strong>LinkedIn:</strong> Publish 3x/week. Long-form posts on transformation stories and mindset. Build authority through thought leadership, not selling.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>YouTube / Podcast:</strong> Long-form content builds deep trust. One 20-min video/week is worth 20 Instagram posts for a coaching audience.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Email List:</strong> Your most important asset. Offer a free audit, mini-training, or framework as lead magnet. Nurture with weekly value emails.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>SEO Blog:</strong> Target "how to [achieve outcome]" keywords. Rank for problems your ICP is Googling at 2am.</span></div>
+      </div>
+      <div class="niche-col">
+        <h3 class="purple">Key Messaging Hooks</h3>
+        <div class="niche-item"><span class="check purple">◆</span><span>"From [painful state] to [desired outcome] in [timeframe] — without [common objection]."</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>Lead with transformation stories, not credentials. Results sell; résumés don't.</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>Use specific numbers: "My clients increase revenue by 40% in 90 days" beats "I help people grow their business."</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>Discovery call > Direct sale. Make your CTA "Book a free strategy call" and qualify on the call.</span></div>
+      </div>
+    </div>
+
+    <!-- ECOMMERCE -->
+    <div class="niche-content" id="niche-ecom">
+      <div class="niche-col">
+        <h3>Top Channels for E-commerce</h3>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Meta Ads (FB/IG):</strong> Best ROI for product discovery. Start with $30/day testing 3 ad creatives. Kill losers in 3 days. Scale winners to $100+/day.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>TikTok / Reels:</strong> Native-feel UGC-style videos outperform polished ads 3:1. Show the product in real use. Raw and authentic beats studio production.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Google Shopping:</strong> Capture high-intent buyers. Optimize product titles with keywords. ROAS of 3–6x is achievable in year one.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Email/SMS:</strong> Abandoned cart sequence (3 emails, 24h apart) recovers 5–15% of lost revenue. Set it up on day one.</span></div>
+      </div>
+      <div class="niche-col">
+        <h3 class="purple">Key Messaging Hooks</h3>
+        <div class="niche-item"><span class="check purple">◆</span><span>Lead with social proof: "Over 10,000 happy customers" or "⭐⭐⭐⭐⭐ 847 reviews." Trust before pitch.</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>Create urgency: limited stock, time-limited bundles, early-bird pricing. Urgency increases conversion by 30–40%.</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>UGC is your content army. Ask every customer for a photo/video review. Incentivize with 10% off next order.</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>AOV strategies: bundles, free shipping threshold, post-purchase upsell. Increase LTV, not just first-sale revenue.</span></div>
+      </div>
+    </div>
+
+    <!-- LOCAL -->
+    <div class="niche-content" id="niche-local">
+      <div class="niche-col">
+        <h3>Top Channels for Local Services</h3>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Google Business Profile:</strong> Optimize fully. Post weekly. Ask every client for a review. This is your #1 free local SEO asset — most businesses ignore it.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Local SEO:</strong> Target "[service] + [city]" keywords. Create a page for every service and every city/neighborhood you serve.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Facebook/Instagram Local Ads:</strong> Geo-target within 5–15 miles. Lead gen ads with instant forms convert well for local services. Budget: $15–30/day.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Referral System:</strong> Formal referral program (give $25 credit for each referral) can 3x your client base without ad spend. Implement before any paid traffic.</span></div>
+      </div>
+      <div class="niche-col">
+        <h3 class="purple">Key Messaging Hooks</h3>
+        <div class="niche-item"><span class="check purple">◆</span><span>Proximity + Speed: "Same-day service in [City]" or "Serving [Neighborhood] since 2010" builds local credibility fast.</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>Reviews are currency. 50+ Google reviews with 4.8+ stars makes you the obvious choice before anyone clicks your website.</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>"Before/After" content (photos, videos) is the highest-converting content format for any service business. Document every job.</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>Guarantee bold: "We fix it or your money back." Reducing risk perception dramatically increases conversion for local services.</span></div>
+      </div>
+    </div>
+
+    <!-- SAAS -->
+    <div class="niche-content" id="niche-saas">
+      <div class="niche-col">
+        <h3>Top Channels for SaaS</h3>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Content Marketing + SEO:</strong> Target integration keywords, use case keywords, comparison pages ("[your tool] vs [competitor]"). Highest-intent traffic available.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Product Hunt & Communities:</strong> G2, Capterra, Reddit, Slack communities. Be genuinely helpful, not promotional. Trust compounds over months.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>LinkedIn Outbound:</strong> Targeted connection + value sequence for decision-makers. 3-step cadence: connect → send value content → ask for conversation.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Free Trial Optimization:</strong> Invest heavily in onboarding. The moment users experience first value ("aha moment") is your retention inflection point.</span></div>
+      </div>
+      <div class="niche-col">
+        <h3 class="purple">Key Messaging Hooks</h3>
+        <div class="niche-item"><span class="check purple">◆</span><span>Lead with the outcome metric: "Save 10 hours/week" or "Close 30% more deals." Be specific. Vague benefits don't convert.</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>Social proof by company size: logos of recognizable companies (even 3–5 are enough) signal market validation instantly.</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>Free trial > Demo > Pricing page. Remove friction. If you can let someone use the product in 60 seconds — do it.</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>ROI Calculator: Let prospects calculate their own ROI. Self-discovered value is 10x more persuasive than claims you make.</span></div>
+      </div>
+    </div>
+
+    <!-- AGENCY -->
+    <div class="niche-content" id="niche-agency">
+      <div class="niche-col">
+        <h3>Top Channels for Agencies</h3>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Case Studies as Core Content:</strong> Document client results obsessively. Every case study is a sales tool. Publish on LinkedIn, website, and pitch decks.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>LinkedIn Thought Leadership:</strong> Principals should post 3–5x/week. Share frameworks, industry observations, client wins (with permission). Authority drives inbound.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Referral Network:</strong> Partner with complementary agencies (e.g., web dev agency ↔ marketing agency). Formal referral agreements with commission structure.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Niche Positioning:</strong> "We do marketing for everyone" kills agencies. Pick ONE vertical (e.g., "SaaS companies $1M–10M ARR") and dominate it.</span></div>
+      </div>
+      <div class="niche-col">
+        <h3 class="purple">Key Messaging Hooks</h3>
+        <div class="niche-item"><span class="check purple">◆</span><span>Lead with the result, not the process: "We generated $2.3M in pipeline for Acme Corp in 6 months" not "We do digital marketing."</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>Specialize loudly. The more specific your niche, the easier inbound becomes. Generalists compete on price; specialists compete on expertise.</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>Audit as lead magnet: Offer a free 30-min website/ads/SEO audit. Delivers value, demonstrates expertise, creates natural next step.</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>Productize one offer: A defined deliverable with a fixed price converts better than custom proposals every time. Start with a "Starter Package."</span></div>
+      </div>
+    </div>
+
+    <!-- CREATIVE -->
+    <div class="niche-content" id="niche-creative">
+      <div class="niche-col">
+        <h3>Top Channels for Creatives</h3>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Portfolio SEO:</strong> Optimize for "[type] [city]" and "[style] photographer/designer/videographer." Most creatives skip SEO entirely — it's a huge opportunity.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Instagram + Pinterest:</strong> Visual platforms are native discovery engines for creative work. Consistent posting with keyword-rich alt text and descriptions builds organic reach.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Behind-the-Scenes Content:</strong> Process videos on Instagram Reels/TikTok outperform finished work. Clients buy YOU as much as the deliverable.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Strategic Collaborations:</strong> Partner with adjacent creatives. Photographers ↔ Wedding planners. Designers ↔ Brand strategists. Cross-referrals build faster than advertising.</span></div>
+      </div>
+      <div class="niche-col">
+        <h3 class="purple">Key Messaging Hooks</h3>
+        <div class="niche-item"><span class="check purple">◆</span><span>Charge for outcome, not time: "Brand identity that attracts premium clients" not "Logo design." Outcome language commands higher prices.</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>Show your POV. Clients hire creatives who have a distinct aesthetic voice. Trying to appeal to everyone makes you memorable to no one.</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>Package your offers in tiers: Starter / Core / Premium. Anchor pricing with Premium so Core feels like the smart choice.</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>Testimonials as storytelling: "Before I hired [you], I was [pain]. Now [result]." Narrative testimonials convert better than star ratings.</span></div>
+      </div>
+    </div>
+
+    <!-- HEALTH -->
+    <div class="niche-content" id="niche-health">
+      <div class="niche-col">
+        <h3>Top Channels for Health Businesses</h3>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Google Search + Local SEO:</strong> Health queries are high-intent. People searching "[condition] treatment [city]" are ready to book. Dominate local search.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Educational Content (Blog/YouTube):</strong> Establish medical/wellness authority through in-depth guides. Long-term SEO compound effect is massive in the health niche.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Reviews on Multiple Platforms:</strong> Google, Healthgrades, Yelp, Zocdoc (if applicable). Multi-platform review presence signals trustworthiness and dominates SERPs.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Email Campaigns:</strong> Health content has extremely high open rates when personalized. Segment by condition, age group, or treatment interest for relevance.</span></div>
+      </div>
+      <div class="niche-col">
+        <h3 class="purple">Key Messaging Hooks</h3>
+        <div class="niche-item"><span class="check purple">◆</span><span>Lead with empathy, end with expertise. Acknowledge the struggle before presenting the solution. Health buyers need to feel understood first.</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>Credentials + human story: Both matter. "Dr. Smith helped me when no one else could" outperforms "Dr. Smith has 15 years experience" alone.</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>HIPAA-compliant testimonials: "Patient results may vary" disclaimer + de-identified success stories. Get legal review before publishing health claims.</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>Reduce fear of first step: Free consultation, online booking, transparent pricing. Removing friction is the biggest growth lever in health marketing.</span></div>
+      </div>
+    </div>
+
+    <!-- FOOD -->
+    <div class="niche-content" id="niche-food">
+      <div class="niche-col">
+        <h3>Top Channels for Food & Bev</h3>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Instagram + TikTok:</strong> Food is the most visual category on social. Short recipe videos, plating shots, behind-the-scenes kitchen content. Post 5–7x/week.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Google Maps / Yelp:</strong> 90% of food discovery starts on Google. Photos, hours, menu, and 4.5+ star rating are table stakes. Respond to every review.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Influencer Collaborations:</strong> Invite micro-influencers (5K–50K followers) for tastings. Authentic reviews to engaged, food-interested audiences drive foot traffic reliably.</span></div>
+        <div class="niche-item"><span class="check">◆</span><span><strong>Email/SMS Loyalty Campaigns:</strong> Weekly specials, limited menus, event invites. SMS open rates average 98%. Use for time-sensitive offers.</span></div>
+      </div>
+      <div class="niche-col">
+        <h3 class="purple">Key Messaging Hooks</h3>
+        <div class="niche-item"><span class="check purple">◆</span><span>Origin story sells: Family recipe, farm-to-table sourcing, cultural heritage. Food with a story commands premium pricing and fierce loyalty.</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>Seasonal and limited-time drops create urgency. "Only available until Sunday" drives immediate action better than permanent menu items.</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>FOMO via UGC: Repost customer photos with permission. Community-generated content is more trusted than branded content in food marketing.</span></div>
+        <div class="niche-item"><span class="check purple">◆</span><span>Occasion targeting: Valentine's Day, Mother's Day, corporate catering, birthday packages. Event-tied marketing drives predictable revenue spikes.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK WINS -->
+  <section class="quickwins">
+    <div class="section-header">
+      <p class="section-tag">// Phase 04 — Rapid Deployment</p>
+      <h2 class="section-title">30-Day <span>Quick Wins</span></h2>
+    </div>
+
+    <div class="wins-grid">
+      <div class="win-card w1" onclick="earnXP(20, 'Week 1 mission launched!')">
+        <div class="win-time">Week 1 · Days 1–7</div>
+        <div class="win-title">FOUNDATION SPRINT</div>
+        <div class="win-text">Finalize ICP. Rewrite hero headline on website. Set up Google Analytics 4. Claim & optimize Google Business Profile. Create one lead magnet. Set up email list.</div>
+      </div>
+      <div class="win-card w2" onclick="earnXP(25, 'Week 2 content deployed!')">
+        <div class="win-time">Week 2 · Days 8–14</div>
+        <div class="win-title">CONTENT LAUNCH</div>
+        <div class="win-text">Publish 2 SEO blog posts. Record 1 short video. Write 5 social posts (schedule all). Send first email to list. Set up 5-email welcome sequence.</div>
+      </div>
+      <div class="win-card w3" onclick="earnXP(30, 'Week 3 proof activated!')">
+        <div class="win-time">Week 3 · Days 15–21</div>
+        <div class="win-title">PROOF BUILDING</div>
+        <div class="win-text">Email every past client for a testimonial. Create 1 case study. Add 3 reviews to Google. Create a "Results" or "Proof" page on website. Post social proof daily.</div>
+      </div>
+      <div class="win-card w4" onclick="earnXP(35, 'Week 4 system locked in!')">
+        <div class="win-time">Week 4 · Days 22–28</div>
+        <div class="win-title">SYSTEM LOCK-IN</div>
+        <div class="win-text">Set up retargeting pixel. Create weekly marketing review ritual. Build content calendar for next 30 days. Set up referral system. Review analytics & identify top content.</div>
+      </div>
+      <div class="win-card w5" onclick="earnXP(40, 'Day 30 launch sequence!')">
+        <div class="win-time">Day 30 · Milestone</div>
+        <div class="win-title">FIRST ORBIT COMPLETE</div>
+        <div class="win-text">Audit everything: email list size, website traffic, social followers, leads generated. Set 90-day targets. Identify ONE channel to double down on. Begin orbit 2.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMPLATES -->
+  <section class="templates" id="templates">
+    <div class="templates-inner">
+      <div class="section-header">
+        <p class="section-tag">// Phase 05 — Downloadable Arsenal</p>
+        <h2 class="section-title">Template <span>Library</span></h2>
+      </div>
+
+      <div class="template-grid">
+        <div class="template-card" onclick="earnXP(15, 'Template accessed: ICP Worksheet')">
+          <span class="template-badge tb-free">Free</span>
+          <span class="template-icon">🎯</span>
+          <div class="template-name">ICP DEEP DIVE WORKSHEET</div>
+          <div class="template-desc">10-question framework to define your ideal customer profile with precision. Includes demographic, psychographic, behavioral, and trigger mapping.</div>
+          <div class="template-meta"><span>PDF · 4 pages</span><span>+15 XP</span></div>
+        </div>
+        <div class="template-card" onclick="earnXP(15, 'Template accessed: Content Calendar')">
+          <span class="template-badge tb-core">Core</span>
+          <span class="template-icon">📅</span>
+          <div class="template-name">90-DAY CONTENT CALENDAR</div>
+          <div class="template-desc">Pre-built Notion template with content pillars, platform columns, hook formulas, and weekly review cadence. Just fill in your topics.</div>
+          <div class="template-meta"><span>Notion · 3 views</span><span>+15 XP</span></div>
+        </div>
+        <div class="template-card" onclick="earnXP(15, 'Template accessed: Email Sequences')">
+          <span class="template-badge tb-core">Core</span>
+          <span class="template-icon">📡</span>
+          <div class="template-name">EMAIL SEQUENCE VAULT</div>
+          <div class="template-desc">7 pre-written email sequences: Welcome, Nurture, Cart Abandon, Re-engagement, Launch, Onboarding, and Testimonial request. Copy, customize, send.</div>
+          <div class="template-meta"><span>PDF + Notion · 32 emails</span><span>+15 XP</span></div>
+        </div>
+        <div class="template-card" onclick="earnXP(15, 'Template accessed: Positioning Canvas')">
+          <span class="template-badge tb-pro">Pro</span>
+          <span class="template-icon">🔮</span>
+          <div class="template-name">POSITIONING CANVAS</div>
+          <div class="template-desc">Visual one-page canvas to map your market position, competitive gaps, ICP matrix, and value proposition in one strategic view.</div>
+          <div class="template-meta"><span>PDF · 1 page</span><span>+15 XP</span></div>
+        </div>
+        <div class="template-card" onclick="earnXP(15, 'Template accessed: Analytics Dashboard')">
+          <span class="template-badge tb-core">Core</span>
+          <span class="template-icon">📊</span>
+          <div class="template-name">MARKETING KPI DASHBOARD</div>
+          <div class="template-desc">Notion dashboard tracking: traffic, leads, email metrics, social growth, conversion rates, and revenue attribution. Weekly and monthly views.</div>
+          <div class="template-meta"><span>Notion · 6 databases</span><span>+15 XP</span></div>
+        </div>
+        <div class="template-card" onclick="earnXP(15, 'Template accessed: Launch Checklist')">
+          <span class="template-badge tb-pro">Pro</span>
+          <span class="template-icon">🚀</span>
+          <div class="template-name">PRODUCT LAUNCH CHECKLIST</div>
+          <div class="template-desc">87-item launch checklist covering: pre-launch (8 weeks out), launch week, and post-launch optimization. Never miss a step again.</div>
+          <div class="template-meta"><span>Notion · 87 items</span><span>+15 XP</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHANNEL MATRIX -->
+  <section class="channels" id="channels">
+    <div class="section-header">
+      <p class="section-tag">// Phase 06 — Channel Intelligence</p>
+      <h2 class="section-title">Channel <span>Matrix</span></h2>
+    </div>
+
+    <div class="channel-matrix">
+      <table>
+        <thead>
+          <tr>
+            <th>Channel</th>
+            <th>Best For</th>
+            <th>Avg. Cost/Lead</th>
+            <th>Time to Results</th>
+            <th>Effort Level</th>
+            <th>ROI Potential</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-name">SEO Blog</td>
+            <td>B2B, SaaS, Coaching, Local</td>
+            <td class="td-high">$0–15</td>
+            <td>3–12 months</td>
+            <td>High upfront</td>
+            <td><span class="stars">★★★★★</span></td>
+          </tr>
+          <tr>
+            <td class="td-name">Email Marketing</td>
+            <td>All niches</td>
+            <td class="td-high">$0–8</td>
+            <td>Immediate</td>
+            <td>Medium</td>
+            <td><span class="stars">★★★★★</span></td>
+          </tr>
+          <tr>
+            <td class="td-name">LinkedIn Organic</td>
+            <td>B2B, Agency, Coaching</td>
+            <td class="td-high">$0–20</td>
+            <td>1–3 months</td>
+            <td>Medium</td>
+            <td><span class="stars">★★★★☆</span></td>
+          </tr>
+          <tr>
+            <td class="td-name">Google Ads</td>
+            <td>Local, E-com, SaaS</td>
+            <td class="td-med">$15–80</td>
+            <td>Immediate</td>
+            <td>Medium</td>
+            <td><span class="stars">★★★★☆</span></td>
+          </tr>
+          <tr>
+            <td class="td-name">Meta Ads</td>
+            <td>E-commerce, B2C services</td>
+            <td class="td-med">$8–45</td>
+            <td>1–4 weeks</td>
+            <td>Medium</td>
+            <td><span class="stars">★★★★☆</span></td>
+          </tr>
+          <tr>
+            <td class="td-name">Pinterest SEO</td>
+            <td>E-com, Food, Creative, Lifestyle</td>
+            <td class="td-high">$0–5</td>
+            <td>2–6 months</td>
+            <td>Low/Medium</td>
+            <td><span class="stars">★★★★☆</span></td>
+          </tr>
+          <tr>
+            <td class="td-name">YouTube</td>
+            <td>Coaching, SaaS, Education</td>
+            <td class="td-high">$0–25</td>
+            <td>6–18 months</td>
+            <td>High</td>
+            <td><span class="stars">★★★★★</span></td>
+          </tr>
+          <tr>
+            <td class="td-name">TikTok / Reels</td>
+            <td>E-com, Food, B2C brands</td>
+            <td class="td-high">$0–10</td>
+            <td>1–8 weeks</td>
+            <td>Medium</td>
+            <td><span class="stars">★★★☆☆</span></td>
+          </tr>
+          <tr>
+            <td class="td-name">Referral Program</td>
+            <td>All niches</td>
+            <td class="td-high">$0–30</td>
+            <td>1–3 months</td>
+            <td>Low</td>
+            <td><span class="stars">★★★★★</span></td>
+          </tr>
+          <tr>
+            <td class="td-name">Podcast / PR</td>
+            <td>Coaching, Agency, SaaS</td>
+            <td class="td-high">$0–50</td>
+            <td>3–9 months</td>
+            <td>Medium</td>
+            <td><span class="stars">★★★★☆</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PROGRESS TRACKER -->
+  <section class="tracker">
+    <div class="tracker-inner">
+      <div class="section-header">
+        <p class="section-tag">// Phase 07 — Operator Progression</p>
+        <h2 class="section-title">Your Marketing <span>Rank</span></h2>
+      </div>
+
+      <div class="levels">
+        <div class="level-item" onclick="earnXP(10, 'Rank reviewed — keep climbing!')">
+          <div class="level-badge lb-unlocked">🌱</div>
+          <div class="level-info">
+            <div class="level-name">SIGNAL — Marketing Cadet</div>
+            <div class="level-desc">You have a business but marketing feels random. You post occasionally, have no email list, and rely on word-of-mouth. You're at the starting line — and that's perfect.</div>
+            <div class="level-bar"><div class="level-fill lf-1" style="width:100%"></div></div>
+          </div>
+          <div class="level-xp">Rank 1<br>0–150 XP</div>
+        </div>
+        <div class="level-item" onclick="earnXP(10, 'Rank reviewed — keep climbing!')">
+          <div class="level-badge lb-unlocked">⚡</div>
+          <div class="level-info">
+            <div class="level-name">PULSE — Brand Architect</div>
+            <div class="level-desc">You've defined your ICP, written your positioning, and started building a content system. You have a lead magnet and a welcome email sequence. Momentum is building.</div>
+            <div class="level-bar"><div class="level-fill lf-2" style="width:65%"></div></div>
+          </div>
+          <div class="level-xp">Rank 2<br>150–400 XP</div>
+        </div>
+        <div class="level-item" onclick="earnXP(10, 'Rank reviewed — keep climbing!')">
+          <div class="level-badge lb-unlocked">🔥</div>
+          <div class="level-info">
+            <div class="level-name">NOVA — Funnel Operator</div>
+            <div class="level-desc">Your funnel converts. You track metrics weekly. You have a content calendar, email nurture sequence, and at least one paid channel producing positive ROAS.</div>
+            <div class="level-bar"><div class="level-fill lf-3" style="width:40%"></div></div>
+          </div>
+          <div class="level-xp">Rank 3<br>400–800 XP</div>
+        </div>
+        <div class="level-item" onclick="earnXP(10, 'Rank reviewed — keep climbing!')">
+          <div class="level-badge lb-locked">🌌</div>
+          <div class="level-info">
+            <div class="level-name">ORBIT — Growth Commander</div>
+            <div class="level-desc">Marketing runs without you daily. Systems, automations, and content engine operate at scale. You're optimizing for LTV, referral loops, and compounding SEO traffic.</div>
+            <div class="level-bar"><div class="level-fill lf-4" style="width:15%"></div></div>
+          </div>
+          <div class="level-xp">Rank 4<br>800+ XP</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2 class="cta-title">Ready to Enter Orbit?</h2>
+    <p class="cta-desc">
+      This playbook is your complete marketing system. Stop consuming, start deploying.
+      Every mission you complete builds a compounding marketing engine that generates 
+      leads, builds authority, and grows revenue — on autopilot.
+    </p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="https://buy.stripe.com/9B67sK5aaer31NJ7tv0Jq03" class="btn-primary" target="_blank">⬇ GET FULL PLAYBOOK — €14</a>
+      <a href="https://buy.stripe.com/9B67sK5aaer31NJ7tv0Jq03" class="btn-secondary" target="_blank">📋 GET NOTION TEMPLATE</a>
+    </div>
+    <p style="margin-top:24px;font-size:0.65rem;letter-spacing:2px;color:rgba(232,244,253,0.2);text-transform:uppercase;">
+      Zero delivery time · PDF + Notion · Universal across niches
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">ORBIT</div>
+    <div class="footer-note">Marketing Playbook for SMBs · v2.1 · All niches · Passive income system</div>
+  </footer>
+
+</div>
+
+<script>
+// ── STARFIELD ──
+const canvas = document.getElementById('starfield');
+const ctx = canvas.getContext('2d');
+let stars = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+function createStars() {
+  stars = [];
+  for (let i = 0; i < 200; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.5,
+      opacity: Math.random() * 0.8 + 0.2,
+      speed: Math.random() * 0.3 + 0.05,
+      twinkle: Math.random() * 0.02
+    });
+  }
+}
+
+function animateStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(s => {
+    s.opacity += s.twinkle * (Math.random() > 0.5 ? 1 : -1);
+    s.opacity = Math.max(0.1, Math.min(1, s.opacity));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(232,244,253,${s.opacity})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(animateStars);
+}
+
+resizeCanvas();
+createStars();
+animateStars();
+window.addEventListener('resize', () => { resizeCanvas(); createStars(); });
+
+// ── XP SYSTEM ──
+let totalXP = 0;
+let toastTimeout;
+
+function earnXP(amount, msg) {
+  totalXP += amount;
+  updateXPBar();
+  showToast(`+${amount} XP — ${msg}`);
+}
+
+function updateXPBar() {
+  const maxXP = 800;
+  const fill = Math.min((totalXP / maxXP) * 100, 100);
+  document.getElementById('xp-fill').style.width = fill + '%';
+  document.getElementById('xp-val').textContent = totalXP;
+}
+
+function showToast(msg) {
+  clearTimeout(toastTimeout);
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  toast.classList.add('show');
+  toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// ── MISSION TOGGLE ──
+function toggleMission(card, xp, msg) {
+  const content = card.querySelector('.mission-content');
+  const xpBadge = card.querySelector('.mission-xp');
+  if (!content.classList.contains('active')) {
+    content.classList.add('active');
+    xpBadge.textContent = '✅ COMPLETED — Mission unlocked';
+    earnXP(xp, msg);
+  } else {
+    content.classList.remove('active');
+    xpBadge.textContent = `⚡ +${xp} XP · Click to unlock`;
+  }
+}
+
+// ── NICHE TABS ──
+function switchNiche(btn, niche) {
+  document.querySelectorAll('.niche-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.niche-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('niche-' + niche).classList.add('active');
+  earnXP(5, `${niche.toUpperCase()} niche unlocked!`);
+}
+
+// ── COUNTER ANIMATION ──
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  let current = 0;
+  const step = target / 40;
+  const interval = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = Math.floor(current) + (target >= 10 ? '+' : 'x');
+    if (current >= target) clearInterval(interval);
+  }, 40);
+}
+
+// Intersection observer for counters
+const counterObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCounter(e.target);
+      counterObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('[data-target]').forEach(el => counterObs.observe(el));
+
+// ── SCROLL-TRIGGERED XP ──
+const sectionObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !e.target.dataset.xpEarned) {
+      e.target.dataset.xpEarned = 'true';
+      earnXP(10, 'Section explored — XP awarded!');
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('section').forEach(s => sectionObs.observe(s));
+
+// ── WELCOME MESSAGE ──
+setTimeout(() => {
+  showToast('Welcome, Commander. Your mission briefing is ready. 🚀');
+}, 800);
+</script>
+
+</body>
+</html>
